@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include <algorithm>
 
 int matrixSum(const std::vector<std::vector<int>>& matrix) {
     int sum = 0;
@@ -11,6 +12,16 @@ int matrixSum(const std::vector<std::vector<int>>& matrix) {
     return sum;
 }
 
+int matrixMax(const std::vector<std::vector<int>>& matrix) {
+    int maxVal = matrix[0][0];
+    for (const auto& row : matrix) {
+        for (int val : row) {
+            maxVal = std::max(maxVal, val);
+        }
+    }
+    return maxVal;
+}
+
 int main() {
     std::vector<std::vector<int>> matrix = {
         {1, 2, 3},
@@ -18,8 +29,8 @@ int main() {
         {7, 8, 9}
     };
 
-    int total = matrixSum(matrix);
-    std::cout << "Matrix sum: " << total << std::endl;
+    std::cout << "Matrix sum: " << matrixSum(matrix) << std::endl;
+    std::cout << "Matrix max: " << matrixMax(matrix) << std::endl;
 
     return 0;
 }
