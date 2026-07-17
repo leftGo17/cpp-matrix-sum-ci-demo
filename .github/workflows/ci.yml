@@ -22,3 +22,6 @@ jobs:
 
       - name: Run program
         run: ./build/matrix_sum
+
+      - name: Run unit tests
+        run: ctest --test-dir build --output-on-failure
